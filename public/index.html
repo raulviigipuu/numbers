@@ -1,37 +1,46 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Numbers is a minimalist web app for generating lottery number sets.">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Numbers — Lottery Number Generator</title>
+    <meta name="description"
+        content="Generate custom lottery number sets with presets like Vikinglotto and Eurojackpot, odd/even balance, and no consecutive numbers.">
 
-  <!-- OpenGraph tags -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Lottery Number Generator">
-  <meta property="og:description"
-    content="Generate custom lottery number sets with options like odd/even balance and no consecutive numbers.">
-  <meta property="og:url" content="https://raul.viigipuu.ee/apps/numbers/">
-  <meta property="og:image" content="https://raul.viigipuu.ee/apps/numbers/images/og-preview.jpg">
-  <meta property="og:locale" content="en_US">
+    <!-- OpenGraph tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Numbers — Lottery Number Generator">
+    <meta property="og:description"
+        content="Generate custom lottery number sets with options like odd/even balance and no consecutive numbers.">
+    <meta property="og:url" content="https://raul.viigipuu.ee/apps/numbers/">
+    <meta property="og:image" content="https://raul.viigipuu.ee/apps/numbers/images/og-preview.jpg">
+    <meta property="og:locale" content="en_US">
 
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Lottery Number Generator">
-  <meta name="twitter:description"
-    content="Generate custom lottery number sets with options like odd/even balance and no consecutive numbers.">
-  <meta name="twitter:image" content="https://raul.viigipuu.ee/apps/numbers/images/og-preview.jpg">
-  <meta name="twitter:url" content="https://raul.viigipuu.ee/apps/numbers/">
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Numbers — Lottery Number Generator">
+    <meta name="twitter:description"
+        content="Generate custom lottery number sets with options like odd/even balance and no consecutive numbers.">
+    <meta name="twitter:image" content="https://raul.viigipuu.ee/apps/numbers/images/og-preview.jpg">
+    <meta name="twitter:url" content="https://raul.viigipuu.ee/apps/numbers/">
 
-  <!-- JSON-LD Structured Data -->
-  <script type="application/ld+json">
+    <link rel="canonical" href="https://raul.viigipuu.ee/apps/numbers/">
+    <link rel="icon" href="favicon.ico?v=20261219004305" type="image/x-icon">
+
+    <link rel="stylesheet" href="css/reset.css?v=20261219004305">
+    <link rel="stylesheet" href="css/base.css?v=20261219004305">
+    <link rel="stylesheet" href="css/style.css?v=20261219004305">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Lottery Number Generator",
+    "name": "Numbers — Lottery Number Generator",
     "url": "https://raul.viigipuu.ee/apps/numbers/",
-    "applicationCategory": "Utility",
-    "operatingSystem": "All",
+    "applicationCategory": "UtilityApplication",
+    "operatingSystem": "Web",
     "description": "Generate custom lottery-style number sets with options like odd/even balance and no consecutive numbers.",
     "image": "https://raul.viigipuu.ee/apps/numbers/images/og-preview.jpg",
     "author": {
@@ -44,74 +53,95 @@
   }
   </script>
 
-  <link rel="canonical" href="https://raul.viigipuu.ee/apps/numbers">
-
-  <link rel="stylesheet" href="css/reset.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
-  <title>Numbers</title>
+    <script src="js/script.js?v=20261219004305" defer></script>
 </head>
 
 <body>
-  <main>
-    <div class="container">
-      <form id="numbersForm">
+    <noscript>
+        <div class="noscript">JavaScript is required to generate lottery numbers.</div>
+    </noscript>
 
-        <table class="form-table">
-          <tbody>
-            <tr>
-              <td><label for="mainTotalInput">🔢 Main number range (max):</label></td>
-              <td><input type="number" id="mainTotalInput" min="1" value="48"></td>
-            </tr>
-            <tr>
-              <td><label for="mainCountInput">🎲 How many numbers to generate:</label></td>
-              <td><input type="number" id="mainCountInput" min="1" value="6"></td>
-            </tr>
-            <tr>
-              <td><label for="enforceOddEvenCheckbox">♻️ Enforce odd/even balance <span class="hint">(main numbers
-                    only)</span>:</label></td>
-              <td><input type="checkbox" id="enforceOddEvenCheckbox" checked title="Applies only to main numbers"></td>
-            </tr>
-            <tr>
-              <td><label for="noConsecutiveNumbersCheckbox">🚫 No consecutive numbers <span class="hint">(main numbers
-                    only)</span>:</label></td>
-              <td><input type="checkbox" id="noConsecutiveNumbersCheckbox" checked title="Applies only to main numbers">
-              </td>
-            </tr>
-            <tr>
-              <td><label for="bonusTotalInput">🔢 Bonus number range (max):</label></td>
-              <td><input type="number" id="bonusTotalInput" min="1" value="5"></td>
-            </tr>
-            <tr>
-              <td><label for="bonusCountInput">🎁 How many bonus numbers:</label></td>
-              <td><input type="number" id="bonusCountInput" min="0" max="5" value="1"></td>
-            </tr>
-          </tbody>
-        </table>
+    <main class="app-shell" aria-labelledby="app-title">
+        <section class="numbers-stage">
+            <header class="stage-header">
+                <p id="settingsSummary" class="eyebrow">6 from 1–48 · 1 bonus from 1–5</p>
+                <h1 id="app-title">Numbers</h1>
+            </header>
 
-        <div id="flashContainer" class="flash-container"></div>
-        <p id="settingsSummary" class="settings-summary"></p>
-        <p id="numbersLabel"></p>
-        <p id="additionalNumbersLabel"></p>
-        <button id="generateButton" class="button-base">Generate 🔁</button>
-        <button id="resetButton" class="button-base">Reset 🔄</button>
-      </form>
-    </div>
-  </main>
+            <section class="draw-stage" aria-label="Generated numbers" aria-live="polite">
+                <div id="numbersBalls" class="balls-row"></div>
+                <div id="bonusWrap" class="bonus-wrap" hidden>
+                    <span class="bonus-label">Bonus</span>
+                    <div id="bonusBalls" class="balls-row"></div>
+                </div>
+            </section>
 
-  <footer>
-    This website does not use cookies 🍪
-  </footer>
-  <script>
-    // Put domain into the recorded path so each site stays separable
-    window.goatcounter = {
-      path: function (p) {
-        return location.host + location.pathname;
-      }
-    };
-  </script>
-  <script data-goatcounter="https://stats.nonzero.ee/count" async src="https://stats.nonzero.ee/count.js"></script>
+            <button id="generateButton" class="generate-button" type="button">
+                Generate
+            </button>
+
+            <div class="presets-row" role="group" aria-label="Lottery presets">
+                <button type="button" class="preset-button active" data-preset="viking">Vikinglotto</button>
+                <button type="button" class="preset-button" data-preset="eurojackpot">Eurojackpot</button>
+                <button type="button" class="preset-button" data-preset="lotto649">6 / 49</button>
+            </div>
+
+            <form id="numbersForm">
+                <button id="toggleSettingsButton" class="settings-toggle-button" type="button"
+                    aria-expanded="false" aria-controls="settingsPanel">
+                    Custom rules &amp; ranges
+                </button>
+
+                <div id="settingsPanel" class="settings-panel" hidden>
+                    <div class="settings-grid">
+                        <label class="field">
+                            <span class="field-label">Main max</span>
+                            <input type="number" id="mainTotalInput" min="1" max="999" value="48" inputmode="numeric">
+                        </label>
+                        <label class="field">
+                            <span class="field-label">Main count</span>
+                            <input type="number" id="mainCountInput" min="1" max="50" value="6" inputmode="numeric">
+                        </label>
+                        <label class="field">
+                            <span class="field-label">Bonus max</span>
+                            <input type="number" id="bonusTotalInput" min="1" max="999" value="5" inputmode="numeric">
+                        </label>
+                        <label class="field">
+                            <span class="field-label">Bonus count</span>
+                            <input type="number" id="bonusCountInput" min="0" max="50" value="1" inputmode="numeric">
+                        </label>
+                    </div>
+
+                    <div class="checks-stack">
+                        <label class="check-row">
+                            <input type="checkbox" id="enforceOddEvenCheckbox" checked>
+                            <span>Balance odd / even (main numbers)</span>
+                        </label>
+                        <label class="check-row">
+                            <input type="checkbox" id="noConsecutiveNumbersCheckbox" checked>
+                            <span>No consecutive numbers (main numbers)</span>
+                        </label>
+                    </div>
+
+                    <div class="settings-footer">
+                        <button id="resetButton" class="reset-link" type="button">Reset to defaults</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <div id="flashContainer" class="flash-container" aria-live="polite"></div>
+
+    <script>
+        // Put domain into the recorded path so each site stays separable
+        window.goatcounter = {
+            path: function (p) {
+                return location.host + location.pathname;
+            }
+        };
+    </script>
+    <script data-goatcounter="https://stats.nonzero.ee/count" async src="https://stats.nonzero.ee/count.js"></script>
 </body>
 
 </html>

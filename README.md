@@ -1,24 +1,28 @@
-# numbers
+# Numbers
 
-**Numbers** is a minimalist web app for generating lottery number sets.
+A fast, mobile-friendly lottery number generator with quick presets and custom rules.
 
----
+## Features
 
-## ✨ Features
+- One-tap presets: **Vikinglotto** (`6/48 + 1/5`), **Eurojackpot** (`5/50 + 2/12`), and **6/49**
+- Custom main and bonus number ranges and counts
+- Optional odd/even balance and no-consecutive-numbers constraints
+- Zero dependencies — plain HTML, CSS, and JavaScript
 
-- **Custom main number count and range**
-  - Define how many numbers to generate and from what range (e.g. 6 from 1–48).
-- **Bonus number support**
-  - Set how many bonus numbers to generate and from what range (e.g. 1 from 1–5).
-- **Odd/Even balance enforcement**
-  - Option to enforce a half-and-half split between odd and even numbers.
-- **No consecutive numbers**
-  - Option to prevent consecutive numbers in the generated result.
-- **Smart fallback logic**
-  - When constraints become mathematically impossible, they’re automatically relaxed.
-- **Auto-correction of invalid inputs**
-  - If a user enters too many numbers or invalid values, the app adjusts and informs them without interruption.
-- **Responsive layout**
-  - Mobile-friendly, lightweight, and no dependencies.
-- **Open Source & Portable**
-  - No build step. Just open `index.html` in a browser.
+## Usage
+
+Open `public/index.html` in a browser.
+
+## Deployment
+
+Before uploading a release, update local CSS, JavaScript, and favicon URLs with a
+new cache-busting version and regenerate `upload_map.json`:
+
+```sh
+jbang update.java
+deploy_ftp
+```
+
+## License
+
+MIT License — see [LICENSE](LICENSE) for details.

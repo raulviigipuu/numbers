@@ -1,40 +1,51 @@
-/* base.css */
-/* ========== Typography & Base Layout ========== */
 :root {
-    --font-lg: 1.75rem;
-    --font-md: 1rem;
-    --font-sm: 0.85rem;
+    --font-body: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --text: #2b1610;
+    --muted: #764c3e;
+    --surface: #fffaf0;
+    --surface-strong: #ffffff;
+    --ink-on-bright: #1f0e09;
+    --gold: #f59e0b;
+    --amber: #ff9f1c;
+    --coral: #ff595e;
+    --crimson: #c9333e;
+    --teal: #00a896;
+    --teal-deep: #027368;
+    --border: rgba(43, 22, 16, 0.12);
+    --shadow: 0 24px 70px rgba(92, 40, 18, 0.22);
+}
+
+html {
+    min-height: 100%;
+    overflow-x: hidden;
 }
 
 body {
-    font-family: system-ui, sans-serif;
-    font-size: var(--font-md);
-    background-color: #f9f9f9;
-    display: flex;
-    flex-direction: column;
     min-height: 100vh;
+    min-height: 100svh;
+    color: var(--text);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 18% 16%, rgba(255, 243, 176, 0.95) 0 15rem, transparent 15.1rem),
+        radial-gradient(circle at 86% 14%, rgba(255, 89, 94, 0.36) 0 13rem, transparent 13.1rem),
+        linear-gradient(145deg, #fff3b0 0%, #ffbe76 48%, #ff8c69 100%);
 }
 
-h1 {
-    text-align: center;
-    margin-bottom: 1rem;
-    font-size: var(--font-lg);
+button {
+    cursor: pointer;
 }
 
-footer {
-    text-align: center;
+button:focus-visible,
+input:focus-visible {
+    outline: 4px solid rgba(2, 115, 104, 0.6);
+    outline-offset: 3px;
+}
+
+.noscript {
+    margin: 1rem;
     padding: 1rem;
-    font-size: var(--font-sm);
-    background-color: #eee;
-    margin-top: auto;
-}
-
-.container {
-    flex: 1;
-    max-width: 600px;
-    margin: 2rem auto;
-    padding: 2rem 1.5rem;
-    background-color: #fff;
-    border-radius: 12px;
-    box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--text);
 }
